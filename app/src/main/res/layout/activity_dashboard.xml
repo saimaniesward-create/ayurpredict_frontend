@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFFFF">
+
+    <!-- Scrollable content -->
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#FFFFFFFF"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Header -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:text="AyurPredict"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:textColor="#1E1E1E"/>
+
+                <ImageView
+                    android:id="@+id/ivNotifications"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/ic_notification"
+                    app:tint="#1E1E1E"/>
+            </RelativeLayout>
+
+            <!-- Greeting -->
+            <TextView
+                android:id="@+id/tvGreeting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Good Morning"
+                android:textStyle="bold"
+                android:textSize="22sp"
+                android:textColor="#1E1E1E"/>
+
+            <!-- Score -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="24dp">
+                
+                 <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Dosha Balance Score"
+                    android:textSize="14sp"
+                    android:textColor="#6B6B6B"/>
+
+                 <TextView
+                    android:id="@+id/tvBodyBalanceScore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="75"
+                    android:textSize="14sp"
+                    android:textColor="#1E1E1E"/>
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/pbBodyBalance"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="8dp"
+                android:max="100"
+                android:progress="75"
+                android:progressDrawable="@drawable/custom_progressbar"
+                android:progressTint="#1DE05A"
+                android:backgroundTint="#DCEEE2"/>
+
+            <!-- Doshas Row 1 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="horizontal">
+
+                <!-- Vata Card -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardVata"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="#FFFFFF">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+                        <TextView
+                            android:id="@+id/tvVata"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Vata"
+                            android:textColor="#1E1E1E"
+                            android:textSize="14sp"/>
+                        <TextView
+                            android:id="@+id/tvVataScore"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="60"
+                            android:textStyle="bold"
+                            android:textColor="#1E1E1E"
+                            android:textSize="24sp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Pitta Card -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardPitta"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="#FFFFFF">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+                        <TextView
+                            android:id="@+id/tvPitta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Pitta"
+                            android:textColor="#1E1E1E"
+                            android:textSize="14sp"/>
+                        <TextView
+                            android:id="@+id/tvPittaScore"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="40"
+                            android:textStyle="bold"
+                            android:textColor="#1E1E1E"
+                            android:textSize="24sp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <!-- Doshas Row 2 (Kapha) -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardKapha"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+                    <TextView
+                        android:id="@+id/tvKapha"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Kapha"
+                        android:textColor="#1E1E1E"
+                        android:textSize="14sp"/>
+                    <TextView
+                        android:id="@+id/tvKaphaScore"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="50"
+                        android:textStyle="bold"
+                        android:textColor="#1E1E1E"
+                        android:textSize="24sp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Today's Check-in Card -->
+            <androidx.cardview.widget.CardView
+                 android:layout_width="match_parent"
+                 android:layout_height="wrap_content"
+                 android:layout_marginTop="30dp"
+                 app:cardCornerRadius="16dp"
+                 app:cardElevation="0dp"
+                 app:cardBackgroundColor="#FFFFFF">
+                 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    
+                    <!-- Content -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="16dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Today's Check-in"
+                            android:textColor="#1E1E1E"
+                            android:textSize="12sp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Completed"
+                            android:textStyle="bold"
+                            android:textSize="16sp"
+                            android:textColor="#1E1E1E"/>
+                        
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Your daily check-in is complete.\nKeep up the good work!"
+                            android:textColor="#1DE05A"
+                            android:textSize="12sp"/>
+
+                        <Button
+                            android:id="@+id/btnViewCheckinDetails"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:layout_marginTop="12dp"
+                            android:text="View Details"
+                            android:textSize="12sp"
+                            android:textAllCaps="false"
+                            android:textColor="#1E1E1E"
+                            android:backgroundTint="#E0E0E0"
+                            app:cornerRadius="8dp"/>
+                    </LinearLayout>
+
+                    <!-- Image (Replaces Placeholder View) -->
+                    <ImageView
+                        android:id="@+id/ivCheckinImage"
+                        android:layout_width="120dp"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_launcher_background1"
+                        android:background="#FFE0B2"/> 
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Health Insights Card -->
+             <androidx.cardview.widget.CardView
+                 android:layout_width="match_parent"
+                 android:layout_height="wrap_content"
+                 android:layout_marginTop="20dp"
+                 app:cardCornerRadius="16dp"
+                 app:cardElevation="0dp"
+                 app:cardBackgroundColor="#FFFFFF">
+                 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    
+                    <!-- Content -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="16dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Health Insights"
+                            android:textStyle="bold"
+                            android:textSize="16sp"
+                            android:textColor="#1E1E1E"/>
+                        
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Focus on mindful eating today. Try to incorporate more leafy greens into your meals."
+                            android:textColor="#1DE05A"
+                            android:textSize="12sp"/>
+
+                        <Button
+                            android:id="@+id/btnViewAllInsights"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:layout_marginTop="12dp"
+                            android:text="View All"
+                            android:textSize="12sp"
+                            android:textAllCaps="false"
+                            android:textColor="#1E1E1E"
+                            android:backgroundTint="#E0E0E0"
+                            app:cornerRadius="8dp"/>
+                    </LinearLayout>
+
+                    <!-- Image (Replaces Placeholder View) -->
+                    <ImageView
+                        android:id="@+id/ivInsightsImage"
+                        android:layout_width="120dp"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_launcher_background2"
+                        android:background="#FFCCBC"/> 
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+
+            <!-- Chart Section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="40dp">
+                
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Dosha Balance Over Time"
+                    android:textColor="#666666"
+                    android:textSize="14sp"/>
+
+                 <TextView
+                    android:id="@+id/tvForecastStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Balanced"
+                    android:textColor="#1E1E1E"
+                    android:textStyle="bold"
+                    android:textSize="32sp"/>
+
+                <TextView
+                    android:id="@+id/tvForecastTrend"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Next 7 Days +5%"
+                    android:textColor="#1DE05A"
+                    android:textSize="14sp"/>
+
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/doshaChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginTop="24dp"/>
+
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom Navigation -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        app:menu="@menu/bottom_nav_menu"
+        app:itemIconTint="@color/text_primary"
+        app:itemTextColor="@color/text_primary"
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <!-- Chat FAB -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabChat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="24dp"
+        android:src="@drawable/ic_notification" 
+        app:tint="@color/white"
+        app:backgroundTint="@color/primary_green"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:contentDescription="Chat with Dr. Ayur"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,71 @@
+[2026-01-06 08:13:12.095630] --- Script Started ---
+[2026-01-06 08:13:12.241646] MySQL Connector imported successfully.
+[2026-01-06 08:13:12.941797] ML libraries (joblib, pandas) imported successfully.
+[2026-01-06 08:13:12.942298] Processing for User ID: 1
+[2026-01-06 08:13:12.996226] Database connected successfully.
+[2026-01-06 08:13:12.997402] Scores Found: Vata=80, Pitta=50, Kapha=20
+[2026-01-06 08:13:14.075915] AI Prediction: Vata
+[2026-01-06 08:13:14.076334] Logic Check: DomScore=80, DepletedScore=20
+[2026-01-06 08:13:14.076555] Condition: High Imbalance (>60)
+[2026-01-06 08:13:14.076782] Condition: Adding Depleted Support (<=30)
+[2026-01-06 08:13:14.078721] Fetched 8 food items for Vata
+[2026-01-06 08:13:14.079367] Fetched 8 yoga items for Vata
+[2026-01-06 08:13:14.079879] Fetched 8 lifestyle items for Vata
+[2026-01-06 08:13:14.081034] Fetched 8 herbs for Vata
+[2026-01-06 08:13:14.081697] Fetched 4 food items for Kapha
+[2026-01-06 08:13:14.082430] Fetched 4 yoga items for Kapha
+[2026-01-06 08:13:14.083190] Fetched 4 lifestyle items for Kapha
+[2026-01-06 08:13:14.083874] Fetched 4 herbs for Kapha
+[2026-01-06 08:13:14.084145] Success. Returning JSON (Legacy Format).
+[2026-01-06 08:13:54.027302] --- Script Started ---
+[2026-01-06 08:13:54.147234] MySQL Connector imported successfully.
+[2026-01-06 08:13:54.828347] ML libraries (joblib, pandas) imported successfully.
+[2026-01-06 08:13:54.828763] Processing for User ID: 1
+[2026-01-06 08:13:54.891238] Database connected successfully.
+[2026-01-06 08:13:54.892393] Scores Found: Vata=80, Pitta=50, Kapha=20
+[2026-01-06 08:13:55.879449] AI Prediction: Vata
+[2026-01-06 08:13:55.879953] Logic Check: DomScore=80, DepletedScore=20
+[2026-01-06 08:13:55.880195] Condition: High Imbalance (>60)
+[2026-01-06 08:13:55.880486] Condition: Adding Depleted Support (<=30)
+[2026-01-06 08:13:55.881795] Fetched 8 food items for Vata
+[2026-01-06 08:13:55.882818] Fetched 8 yoga items for Vata
+[2026-01-06 08:13:55.883822] Fetched 8 lifestyle items for Vata
+[2026-01-06 08:13:55.885077] Fetched 8 herbs for Vata
+[2026-01-06 08:13:55.886185] Fetched 4 food items for Kapha
+[2026-01-06 08:13:55.887193] Fetched 4 yoga items for Kapha
+[2026-01-06 08:13:55.887903] Fetched 4 lifestyle items for Kapha
+[2026-01-06 08:13:55.888607] Fetched 4 herbs for Kapha
+[2026-01-06 08:13:55.888926] Success. Returning JSON (Legacy Format).
+[2026-01-06 08:14:10.404928] --- Script Started ---
+[2026-01-06 08:14:10.573181] MySQL Connector imported successfully.
+[2026-01-06 08:14:11.303233] ML libraries (joblib, pandas) imported successfully.
+[2026-01-06 08:14:11.304024] Processing for User ID: 1
+[2026-01-06 08:14:11.371095] Database connected successfully.
+[2026-01-06 08:14:11.372906] Scores Found: Vata=80, Pitta=50, Kapha=20
+[2026-01-06 08:14:12.692966] AI Prediction: Vata
+[2026-01-06 08:14:12.693499] Logic Check: DomScore=80, DepletedScore=20
+[2026-01-06 08:14:12.693797] Condition: High Imbalance (>60)
+[2026-01-06 08:14:12.694051] Condition: Adding Depleted Support (<=30)
+[2026-01-06 08:14:12.695082] Fetched 8 food items for Vata
+[2026-01-06 08:14:12.695801] Fetched 8 yoga items for Vata
+[2026-01-06 08:14:12.696729] Fetched 8 lifestyle items for Vata
+[2026-01-06 08:14:12.697320] Fetched 8 herbs for Vata
+[2026-01-06 08:14:12.698165] Fetched 4 food items for Kapha
+[2026-01-06 08:14:12.698896] Fetched 4 yoga items for Kapha
+[2026-01-06 08:14:12.699855] Fetched 4 lifestyle items for Kapha
+[2026-01-06 08:14:12.700401] Fetched 4 herbs for Kapha
+[2026-01-06 08:14:12.701001] Success. Returning JSON (Legacy Format).
+[2026-01-06 08:19:41.368230] --- Script Started ---
+[2026-01-06 08:19:41.494671] MySQL Connector imported successfully.
+[2026-01-06 08:19:42.207457] ML libraries (joblib, pandas) imported successfully.
+[2026-01-06 08:19:42.207816] Processing for User ID: 15
+[2026-01-06 08:19:42.272634] Database connected successfully.
+[2026-01-06 08:19:42.273876] Scores Found: Vata=70, Pitta=40, Kapha=115
+[2026-01-06 08:19:43.297340] AI Prediction: Kapha
+[2026-01-06 08:19:43.297848] Logic Check: DomScore=115, DepletedScore=40
+[2026-01-06 08:19:43.298158] Condition: High Imbalance (>60)
+[2026-01-06 08:19:43.299315] Fetched 8 food items for Kapha
+[2026-01-06 08:19:43.300540] Fetched 8 yoga items for Kapha
+[2026-01-06 08:19:43.301566] Fetched 8 lifestyle items for Kapha
+[2026-01-06 08:19:43.302536] Fetched 8 herbs for Kapha
+[2026-01-06 08:19:43.302809] Success. Returning JSON (Legacy Format).

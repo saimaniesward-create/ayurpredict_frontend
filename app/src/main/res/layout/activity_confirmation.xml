@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="@color/bg_light"
+    android:padding="20dp">
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Daily Check-in"
+        android:textColor="@color/text_hint" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Daily Check-in Complete!"
+        android:textColor="@color/text_primary"
+        android:textSize="24sp"
+        android:textStyle="bold"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_marginTop="32dp"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <View
+            android:layout_width="60dp"
+            android:layout_height="match_parent"
+            android:background="#AAC0AA" />
+
+        <ImageView
+            android:id="@+id/ivCheckmark"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:src="@drawable/check_complete_banner"
+            android:scaleType="centerCrop"/>
+
+        <View
+            android:layout_width="60dp"
+            android:layout_height="match_parent"
+            android:background="#AAC0AA" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="#F0F8F0"
+        android:layout_marginTop="16dp">
+
+        <TextView
+            android:id="@+id/tvDominant"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Dominant: -"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:gravity="center"
+            android:layout_marginBottom="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+            
+            <TextView
+                android:id="@+id/tvVata"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="Vata: 0"
+                android:gravity="center"
+                android:textColor="@color/text_primary"/>
+            
+            <TextView
+                android:id="@+id/tvPitta"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="Pitta: 0"
+                android:gravity="center"
+                android:textColor="@color/text_primary"/>
+            
+            <TextView
+                android:id="@+id/tvKapha"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="Kapha: 0"
+                android:gravity="center"
+                android:textColor="@color/text_primary"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1.5"/>
+
+    <Button
+        android:id="@+id/btnGoToDashboard"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="Go to Dashboard"
+        android:textAllCaps="false"
+        android:textColor="@color/text_primary"
+        android:backgroundTint="@color/button_yellow"/>
+
+</LinearLayout>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.simats.medpredict">
+
+    <!-- Network access -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="MedPredict"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Medpredict"
+        android:usesCleartextTraffic="true">
+
+        <!-- Splash Screen (Launcher) -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Onboarding -->
+        <activity
+            android:name=".OnboardingActivity"
+            android:exported="false" />
+
+        <!-- Other Activities -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SignupActivity"
+            android:exported="false" />
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ForgotPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".VerifyAccountActivity"
+            android:exported="false" />
+        <activity
+            android:name=".VerifyOtpActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ResetPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DashboardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".NotificationsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".GuidanceActivity"
+            android:exported="false" />
+        <activity
+            android:name=".VataTrendActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PittaTrendActivity"
+            android:exported="false" />
+        <activity
+            android:name=".KaphaTrendActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".EducationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SubscriptionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PrivacySettingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".InsightsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".EditProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DailyCheckinSummaryActivity"
+            android:exported="false" />
+
+        <!-- Check-in flow -->
+        <activity
+            android:name=".SleepHoursActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SleepQualityActivity"
+            android:exported="false" />
+        <activity
+            android:name=".StressLevelActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MorningEnergyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".EveningEnergyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".BodySensationsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".BowelMovementActivity"
+            android:exported="false" />
+        <activity
+            android:name=".HydrationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MoodActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PhysicalActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DigestionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AppetiteLevelActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ConfirmationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ConsistencyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DoshaDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".BodyBalanceTrendActivity"
+            android:exported="false" />
+
+        <activity android:name=".WeeklyInsightsActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".HelpCenterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".TermsOfServiceActivity"
+            android:exported="false" />
+        <activity
+            android:name=".FAQActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ChatActivity"
+            android:exported="false" />
+
+        <receiver
+            android:name=".NotificationReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>
