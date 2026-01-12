@@ -53,17 +53,27 @@
                     android:layout_height="wrap_content"/>
 
                 <!-- Password -->
-                <EditText
-                    android:id="@+id/etPassword"
-                    android:hint="Password"
-                    android:inputType="textPassword"
-                    android:privateImeOptions="nm"
-                    android:importantForAutofill="no"
-                    android:background="@drawable/rounded_input_light"
-                    android:padding="14dp"
-                    android:layout_marginBottom="8dp"
+                <!-- Password -->
+                <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:passwordToggleEnabled="true"
+                    app:hintEnabled="false"
+                    app:boxBackgroundMode="none">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/rounded_input_light"
+                        android:hint="Password"
+                        android:importantForAutofill="no"
+                        android:inputType="textPassword"
+                        android:padding="14dp"
+                        android:privateImeOptions="nm"
+                        android:textColor="#1E1E1E" />
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- Forgot password -->
                 <TextView
@@ -103,6 +113,17 @@
                     android:layout_height="wrap_content"
                     android:clickable="true"
                     android:focusable="true"/>
+
+                <!-- Powered By -->
+                <TextView
+                    android:text="Powered by SIMATS Engineering"
+                    android:textSize="12sp"
+                    android:textColor="#9E9E9E"
+                    android:gravity="center"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="16dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
 
 
             </LinearLayout>

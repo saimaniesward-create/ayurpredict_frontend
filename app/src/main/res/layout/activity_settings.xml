@@ -52,8 +52,7 @@
                 android:textSize="18sp"
                 android:textStyle="bold"/>
 
-            <include layout="@layout/setting_item_icon" 
-                android:id="@+id/settingSubscription"/>
+
 
             <!-- Preferences Section -->
             <TextView

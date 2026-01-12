@@ -73,11 +73,11 @@
                     android:textSize="14sp"
                     android:textColor="#6B6B6B"/>
 
-                 <TextView
+                <TextView
                     android:id="@+id/tvBodyBalanceScore"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="75"
+                    android:text="--"
                     android:textSize="14sp"
                     android:textColor="#1E1E1E"/>
             </LinearLayout>
@@ -89,7 +89,7 @@
                 android:layout_height="8dp"
                 android:layout_marginTop="8dp"
                 android:max="100"
-                android:progress="75"
+                android:progress="0"
                 android:progressDrawable="@drawable/custom_progressbar"
                 android:progressTint="#1DE05A"
                 android:backgroundTint="#DCEEE2"/>
@@ -128,7 +128,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="60"
+                            android:text="--"
                             android:textStyle="bold"
                             android:textColor="#1E1E1E"
                             android:textSize="24sp"/>
@@ -162,7 +162,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="40"
+                            android:text="--"
                             android:textStyle="bold"
                             android:textColor="#1E1E1E"
                             android:textSize="24sp"/>
@@ -196,7 +196,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="50"
+                        android:text="--"
                         android:textStyle="bold"
                         android:textColor="#1E1E1E"
                         android:textSize="24sp"/>
@@ -233,6 +233,7 @@
                             android:textSize="12sp"/>
 
                         <TextView
+                            android:id="@+id/tvCheckinStatusTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
@@ -242,6 +243,7 @@
                             android:textColor="#1E1E1E"/>
                         
                         <TextView
+                            android:id="@+id/tvCheckinStatusMessage"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
@@ -355,7 +357,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Balanced"
+                    android:text=""
                     android:textColor="#1E1E1E"
                     android:textStyle="bold"
                     android:textSize="32sp"/>
@@ -365,7 +367,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Next 7 Days +5%"
+                    android:text=""
                     android:textColor="#1DE05A"
                     android:textSize="14sp"/>
 
@@ -381,7 +383,18 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Navigation -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabChat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:layout_marginEnd="24dp"
+        android:src="@android:drawable/stat_notify_chat"
+        app:backgroundTint="#2ED573"
+        app:tint="#FFFFFF"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
@@ -392,19 +405,5 @@
         app:itemTextColor="@color/text_primary"
         app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"/>
-
-    <!-- Chat FAB -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabChat"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="24dp"
-        android:src="@drawable/ic_notification" 
-        app:tint="@color/white"
-        app:backgroundTint="@color/primary_green"
-        app:layout_constraintBottom_toTopOf="@id/bottomNav"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:contentDescription="Chat with Dr. Ayur"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

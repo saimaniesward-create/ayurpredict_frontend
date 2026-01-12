@@ -30,7 +30,7 @@ interface ApiService {
         @Field("email") email: String,
         @Field("password") password: String,
         @Field("phone") phone: String
-    ): Call<SignupResponse>
+    ): Call<ResponseBody>
 
     @FormUrlEncoded
     @POST("resend_otp.php")
@@ -156,7 +156,7 @@ interface ApiService {
 
     @FormUrlEncoded
     @POST("chat_bot.php")
-    fun getChatReply(
+    fun chatBot(
         @Field("message") message: String
     ): Call<ChatResponse>
 }

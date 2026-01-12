@@ -41,7 +41,7 @@ class OnboardingActivity : AppCompatActivity() {
 
         btnNext.setOnClickListener {
             if (viewPager.currentItem == layouts.size - 1) {
-                startActivity(Intent(this, LoginActivity::class.java))
+                startActivity(Intent(this, SubscriptionActivity::class.java))
                 finish()
             } else {
                 viewPager.currentItem++

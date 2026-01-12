@@ -14,7 +14,7 @@ import java.util.Collections
 
 object RetrofitClient {
     // IP Address from ipconfig
-    private const val BASE_URL = "http://10.154.63.223/ayurpredict/"
+    private const val BASE_URL = "http://172.17.22.223/ayurpredict/"
 
     // Custom CookieJar to hold PHP Session ID in memory
     private val cookieJar = object : CookieJar {

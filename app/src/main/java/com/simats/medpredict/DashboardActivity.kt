@@ -58,10 +58,6 @@ class DashboardActivity : AppCompatActivity() {
             findViewById<android.widget.Button>(R.id.btnViewAllInsights).setOnClickListener {
                 startActivity(Intent(this, GuidanceActivity::class.java))
             }
-
-            findViewById<com.google.android.material.floatingactionbutton.FloatingActionButton>(R.id.fabChat).setOnClickListener {
-                startActivity(Intent(this, ChatActivity::class.java))
-            }
             
             // Set Dynamic Greeting based on time
             val prefs = getSharedPreferences("medpredict_prefs", MODE_PRIVATE)
@@ -113,6 +109,11 @@ class DashboardActivity : AppCompatActivity() {
                     else -> false
                 }
             }
+
+            // Chatbot FAB
+            findViewById<com.google.android.material.floatingactionbutton.FloatingActionButton>(R.id.fabChat).setOnClickListener {
+                startActivity(android.content.Intent(this, ChatActivity::class.java))
+            }
         } catch (e: Exception) {
             e.printStackTrace()
              // Fallback to a simple view so we can see the Toast
@@ -151,7 +152,6 @@ class DashboardActivity : AppCompatActivity() {
         val userId = prefs.getInt("user_id", -1)
 
         if (userId == -1) {
-            // Not logged in or error, just return or show placeholder
             return
         }
 
@@ -159,21 +159,56 @@ class DashboardActivity : AppCompatActivity() {
             override fun onResponse(call: retrofit2.Call<GetDailyScoreResponse>, response: retrofit2.Response<GetDailyScoreResponse>) {
                 if (response.isSuccessful && response.body() != null) {
                     val res = response.body()!!
-                    if (res.status == "success" && res.scores != null) {
-                        // Pass null for bodyBalanceScore here, we fetch it separately now
-                        updateDoshaCard(res.scores, res.dominant, null)
-                    }
+                    val hasData = res.status == "success" && res.scores != null && res.scores.isNotEmpty()
+                    
+                    val scores = if (hasData) res.scores else null
+                    updateDoshaCard(scores, res.dominant, null)
+                    updateCheckinStatus(hasData)
+
+                    // Always fetch trends regardless of today's checkin status
+                    fetchBodyBalance(userId)
+                    fetchForecast(userId)
+                } else {
+                    updateCheckinStatus(false)
+                    updateBodyBalanceUI(null)
+                    displayForecast(null, null, null)
                 }
             }
 
             override fun onFailure(call: retrofit2.Call<GetDailyScoreResponse>, t: Throwable) {
                 t.printStackTrace()
+                updateCheckinStatus(false)
+                updateBodyBalanceUI(null)
+                displayForecast(null, null, null)
             }
         })
+    }
 
-        // Fetch Body Balance separately and strictly parallel (independent of legacy score success)
-        fetchBodyBalance(userId)
-        fetchForecast(userId)
+    private fun updateCheckinStatus(isCompleted: Boolean) {
+        val tvTitle = findViewById<TextView>(R.id.tvCheckinStatusTitle)
+        val tvMessage = findViewById<TextView>(R.id.tvCheckinStatusMessage)
+        val btnAction = findViewById<android.widget.Button>(R.id.btnViewCheckinDetails)
+        val ivImage = findViewById<ImageView>(R.id.ivCheckinImage)
+
+        if (isCompleted) {
+            tvTitle.text = "Completed"
+            tvMessage.text = "Your daily check-in is complete.\nKeep up the good work!"
+            tvMessage.setTextColor(Color.parseColor("#1DE05A")) // Green
+            btnAction.text = "View Details"
+            btnAction.setOnClickListener {
+                startActivity(Intent(this, DailyCheckinSummaryActivity::class.java))
+            }
+            ivImage.alpha = 1.0f
+        } else {
+            tvTitle.text = "Pending"
+            tvMessage.text = "You haven't checked in today.\nTrack your health now!"
+            tvMessage.setTextColor(Color.parseColor("#FF5252")) // Red
+            btnAction.text = "Start Check-in"
+            btnAction.setOnClickListener {
+                startActivity(Intent(this, SleepHoursActivity::class.java))
+            }
+            ivImage.alpha = 0.7f
+        }
     }
 
     private fun fetchForecast(userId: Int) {
@@ -200,7 +235,7 @@ class DashboardActivity : AppCompatActivity() {
                     val res = response.body()!!
                     if (res.status == "success" && res.history != null && res.history.isNotEmpty()) {
                         // 1. Update Score UI
-                        val validHistory = res.history.filter { it.body_balance_score > 0 }
+                        val validHistory = res.history.sortedBy { it.checkin_date }.filter { it.body_balance_score > 0 }
                         val latest = validHistory.lastOrNull() 
                         
                         if (latest != null) {
@@ -223,7 +258,18 @@ class DashboardActivity : AppCompatActivity() {
         })
     }
 
-    private fun displayForecast(forecast: List<BodyBalanceForecastItem>, statusText: String?, trendText: String?) {
+    private fun displayForecast(forecast: List<BodyBalanceForecastItem>?, statusText: String?, trendText: String?) {
+        val tvForecastStatus = findViewById<TextView>(R.id.tvForecastStatus)
+        val tvForecastTrend = findViewById<TextView>(R.id.tvForecastTrend)
+        val doshaChart = findViewById<LineChart>(R.id.doshaChart)
+
+        if (forecast == null || forecast.isEmpty()) {
+            doshaChart.clear()
+            tvForecastStatus.text = "No Data"
+            tvForecastTrend.text = ""
+            return
+        }
+
         val entries = ArrayList<Entry>()
         
         forecast.forEachIndexed { index, item ->
@@ -231,7 +277,6 @@ class DashboardActivity : AppCompatActivity() {
         }
         
         // 3. Update Chart
-        val doshaChart = findViewById<LineChart>(R.id.doshaChart)
         val dataSet = LineDataSet(entries, "Forecast")
         dataSet.color = Color.parseColor("#4B8869")
         dataSet.lineWidth = 4f
@@ -273,9 +318,6 @@ class DashboardActivity : AppCompatActivity() {
         doshaChart.invalidate()
         
         // 4. Update Prediction Text
-        val tvForecastStatus = findViewById<TextView>(R.id.tvForecastStatus)
-        val tvForecastTrend = findViewById<TextView>(R.id.tvForecastTrend)
-        
         tvForecastStatus.text = statusText ?: "Balanced"
         tvForecastTrend.text = trendText ?: ""
         
@@ -291,7 +333,7 @@ class DashboardActivity : AppCompatActivity() {
         val tvBodyBalance = findViewById<TextView>(R.id.tvBodyBalanceScore)
         val pbBodyBalance = findViewById<android.widget.ProgressBar>(R.id.pbBodyBalance)
 
-        if (score != null) {
+        if (score != null && score > 0) {
             tvBodyBalance.text = "$score"
             pbBodyBalance.progress = score
             
@@ -313,25 +355,39 @@ class DashboardActivity : AppCompatActivity() {
         } else {
             tvBodyBalance.text = "N/A"
             pbBodyBalance.progress = 0
+            pbBodyBalance.progressTintList = android.content.res.ColorStateList.valueOf(Color.GRAY)
         }
     }
 
-    private fun updateDoshaCard(scores: Map<String, Int>, dominant: String?, bodyBalanceScore: Int?) {
+    private fun updateDoshaCard(scores: Map<String, Int>?, dominant: String?, bodyBalanceScore: Int?) {
         try {
             // Find the Score TextViews (Big Numbers), not the Labels
             val tvVataScore = findViewById<TextView>(R.id.tvVataScore)
             val tvPittaScore = findViewById<TextView>(R.id.tvPittaScore)
             val tvKaphaScore = findViewById<TextView>(R.id.tvKaphaScore)
             
+            if (scores == null || scores.isEmpty()) {
+                 tvVataScore.text = "--"
+                 tvPittaScore.text = "--"
+                 tvKaphaScore.text = "--"
+                 return
+            }
+            
             // Map keys might be "Vata" or "vata" depending on PHP
             val vata = scores["Vata"] ?: scores["vata"] ?: 0
             val pitta = scores["Pitta"] ?: scores["pitta"] ?: 0
             val kapha = scores["Kapha"] ?: scores["kapha"] ?: 0
 
-            // Set JUST THE NUMBER
-            tvVataScore.text = "$vata"
-            tvPittaScore.text = "$pitta"
-            tvKaphaScore.text = "$kapha"
+            // If all are zero, it's likely empty data
+            if (vata == 0 && pitta == 0 && kapha == 0) {
+                 tvVataScore.text = "N/A"
+                 tvPittaScore.text = "N/A"
+                 tvKaphaScore.text = "N/A"
+            } else {
+                tvVataScore.text = "$vata"
+                tvPittaScore.text = "$pitta"
+                tvKaphaScore.text = "$kapha"
+            }
 
         } catch (e: Exception) {
             e.printStackTrace()

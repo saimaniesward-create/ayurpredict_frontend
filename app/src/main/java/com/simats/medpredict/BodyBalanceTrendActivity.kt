@@ -66,19 +66,39 @@ class BodyBalanceTrendActivity : AppCompatActivity() {
         })
     }
 
-    private fun updateUI(history: List<BodyBalanceHistoryItem>, insight: String?, trendText: String?) {
-        // 1. Update Score (Latest non-zero)
-        val latestValid = history.lastOrNull { it.body_balance_score > 0 } ?: history.lastOrNull()
-        val score = latestValid?.body_balance_score ?: 0
-        tvScore.text = "$score"
-            
-        val color = when {
-            score >= 80 -> Color.parseColor("#4CAF50") // Green
-            score >= 60 -> Color.parseColor("#FFC107") // Yellow
-            score >= 40 -> Color.parseColor("#FF9800") // Orange
-            else -> Color.parseColor("#FF5252") // Red
+    private fun updateUI(history: List<BodyBalanceHistoryItem>?, insight: String?, trendText: String?) {
+        val tvTrend = findViewById<TextView>(R.id.tvBodyBalanceTrend)
+        val tvPrediction = findViewById<TextView>(com.simats.medpredict.R.id.tvPrediction)
+
+        if (history == null || history.isEmpty()) {
+            tvScore.text = "N/A"
+            tvScore.setTextColor(Color.GRAY)
+            tvTrend.visibility = View.GONE
+            tvInsights.text = "No insights available yet."
+            tvPrediction.text = "Not enough data for prediction."
+            setupChart(emptyList())
+            return
         }
-        tvScore.setTextColor(color)
+
+        // 1. Update Score (Latest non-zero)
+        val sortedHistory = history.sortedBy { it.checkin_date }
+        val latestValid = sortedHistory.lastOrNull { it.body_balance_score > 0 } ?: sortedHistory.lastOrNull()
+        
+        if (latestValid == null || latestValid.body_balance_score == 0) {
+             tvScore.text = "N/A"
+             tvScore.setTextColor(Color.GRAY)
+        } else {
+            val score = latestValid.body_balance_score
+            tvScore.text = "$score"
+            
+            val color = when {
+                score in 31..70 -> Color.parseColor("#1DE05A") // Green (Balanced)
+                score > 70 -> Color.parseColor("#FF5252") // Red (Aggravated)
+                score <= 30 -> Color.parseColor("#FF9800") // Orange/Red (Depleted)
+                else -> Color.GRAY
+            }
+            tvScore.setTextColor(color)
+        }
 
         // 2. Update Trend (From Server)
         if (!trendText.isNullOrEmpty()) {

@@ -46,10 +46,29 @@ class EditProfileActivity : AppCompatActivity() {
         "Germany", "France", "Japan", "Sri Lanka", "Nepal", "Malaysia"
     )
 
+    private var latestTmpUri: Uri? = null
+
     private val imagePickerLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         uri?.let {
             selectedImageUri = it
             imgProfile.setImageURI(it)
+        }
+    }
+
+    private val cameraLauncher = registerForActivityResult(ActivityResultContracts.TakePicture()) { success ->
+        if (success) {
+            latestTmpUri?.let { uri ->
+                selectedImageUri = uri
+                imgProfile.setImageURI(uri)
+            }
+        }
+    }
+
+    private val requestCameraPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
+        if (isGranted) {
+            openCamera()
+        } else {
+            Toast.makeText(this, "Camera permission required", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -90,7 +109,39 @@ class EditProfileActivity : AppCompatActivity() {
     }
 
     private fun pickImage() {
-        imagePickerLauncher.launch("image/*")
+        val options = arrayOf("Take Photo", "Choose from Gallery")
+        val builder = androidx.appcompat.app.AlertDialog.Builder(this)
+        builder.setTitle("Select Profile Photo")
+        builder.setItems(options) { dialog, which ->
+            when (which) {
+                0 -> checkCameraPermissionAndOpen()
+                1 -> imagePickerLauncher.launch("image/*")
+            }
+        }
+        builder.show()
+    }
+
+    private fun checkCameraPermissionAndOpen() {
+        if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            openCamera()
+        } else {
+            requestCameraPermissionLauncher.launch(android.Manifest.permission.CAMERA)
+        }
+    }
+
+    private fun openCamera() {
+        try {
+            val tempFile = File.createTempFile("camera_img", ".jpg", externalCacheDir)
+            val uri = androidx.core.content.FileProvider.getUriForFile(
+                this,
+                "${applicationContext.packageName}.provider",
+                tempFile
+            )
+            latestTmpUri = uri
+            cameraLauncher.launch(uri)
+        } catch (e: Exception) {
+            Toast.makeText(this, "Error opening camera: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun showDatePicker() {

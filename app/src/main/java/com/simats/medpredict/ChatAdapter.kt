@@ -3,54 +3,39 @@ package com.simats.medpredict
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
-class ChatAdapter(private val messageList: MutableList<Pair<String, Int>>) :
-    RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+data class ChatMessage(val text: String, val isUser: Boolean)
 
-    companion object {
-        const val VIEW_TYPE_SENT = 1
-        const val VIEW_TYPE_RECEIVED = 2
+class ChatAdapter(private val messages: MutableList<ChatMessage>) : RecyclerView.Adapter<ChatAdapter.ChatViewHolder>() {
+
+    inner class ChatViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val layoutBot: LinearLayout = itemView.findViewById(R.id.layoutBot)
+        val tvBotMessage: TextView = itemView.findViewById(R.id.tvBotMessage)
+        val layoutUser: LinearLayout = itemView.findViewById(R.id.layoutUser)
+        val tvUserMessage: TextView = itemView.findViewById(R.id.tvUserMessage)
     }
 
-    class SentMessageHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val messageText: TextView = itemView.findViewById(R.id.tvMessage)
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatViewHolder {
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_chat_message, parent, false)
+        return ChatViewHolder(view)
     }
 
-    class ReceivedMessageHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val messageText: TextView = itemView.findViewById(R.id.tvMessage)
-    }
-
-    override fun getItemViewType(position: Int): Int {
-        return messageList[position].second
-    }
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        return if (viewType == VIEW_TYPE_SENT) {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_message_sent, parent, false)
-            SentMessageHolder(view)
+    override fun onBindViewHolder(holder: ChatViewHolder, position: Int) {
+        val message = messages[position]
+        
+        if (message.isUser) {
+            holder.layoutBot.visibility = View.GONE
+            holder.layoutUser.visibility = View.VISIBLE
+            holder.tvUserMessage.text = message.text
         } else {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_message_received, parent, false)
-            ReceivedMessageHolder(view)
+            holder.layoutUser.visibility = View.GONE
+            holder.layoutBot.visibility = View.VISIBLE
+            holder.tvBotMessage.text = message.text
         }
     }
 
-    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        val message = messageList[position].first
-        if (holder is SentMessageHolder) {
-            holder.messageText.text = message
-        } else if (holder is ReceivedMessageHolder) {
-            holder.messageText.text = message
-        }
-    }
-
-    override fun getItemCount(): Int = messageList.size
-
-    fun addMessage(message: String, type: Int) {
-        messageList.add(Pair(message, type))
-        notifyItemInserted(messageList.size - 1)
-    }
+    override fun getItemCount(): Int = messages.size
 }

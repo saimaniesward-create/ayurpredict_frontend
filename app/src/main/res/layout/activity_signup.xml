@@ -69,26 +69,40 @@
                 android:layout_height="wrap_content"/>
 
             <!-- Password -->
-            <EditText
-                android:id="@+id/etPassword"
-                android:hint="Password"
-                android:inputType="textPassword"
-                android:background="@drawable/rounded_input_signup"
-                android:padding="14dp"
-                android:layout_marginBottom="12dp"
+            <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                app:hintEnabled="false"
+                app:passwordToggleEnabled="true"
+                android:layout_marginBottom="12dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Password"
+                    android:inputType="textPassword"
+                    android:background="@drawable/rounded_input_signup"
+                    android:padding="14dp"/>
+            </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Confirm Password -->
-            <EditText
-                android:id="@+id/etConfirmPassword"
-                android:hint="Confirm Password"
-                android:inputType="textPassword"
-                android:background="@drawable/rounded_input_signup"
-                android:padding="14dp"
-                android:layout_marginBottom="24dp"
+            <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                app:hintEnabled="false"
+                app:passwordToggleEnabled="true"
+                android:layout_marginBottom="24dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etConfirmPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Confirm Password"
+                    android:inputType="textPassword"
+                    android:background="@drawable/rounded_input_signup"
+                    android:padding="14dp"/>
+            </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Sign Up Button -->
             <Button
@@ -116,6 +130,17 @@
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
                 />
+
+            <!-- Powered By -->
+            <TextView
+                android:text="Powered by SIMATS Engineering"
+                android:textSize="12sp"
+                android:textColor="#9E9E9E"
+                android:gravity="center"
+                android:layout_marginTop="32dp"
+                android:layout_marginBottom="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
             
 
         </LinearLayout>

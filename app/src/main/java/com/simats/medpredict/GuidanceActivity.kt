@@ -26,13 +26,18 @@ class GuidanceActivity : AppCompatActivity() {
         // Back
         btnBack.setOnClickListener { finish() }
 
+        // Start Check-in Button
+        findViewById<android.widget.Button>(R.id.btnStartCheckin).setOnClickListener {
+            startActivity(Intent(this, SleepHoursActivity::class.java))
+            finish()
+        }
+
         // Fetch Data
         val userId = getSharedPreferences("medpredict_prefs", MODE_PRIVATE).getInt("user_id", -1)
         if (userId != -1) {
-            fetchRecommendations(userId, progressBar, contentLayout, tvDoshaTitle, tabLayout, viewPager)
+            checkDailyStatus(userId)
         } else {
              android.widget.Toast.makeText(this, "User ID not found", android.widget.Toast.LENGTH_SHORT).show()
-             // Maybe redirect to login
         }
 
         // Bottom nav
@@ -50,14 +55,52 @@ class GuidanceActivity : AppCompatActivity() {
         }
     }
 
-    private fun fetchRecommendations(
-        userId: Int,
-        progressBar: android.widget.ProgressBar,
-        contentLayout: android.view.View,
-        tvDoshaTitle: android.widget.TextView,
-        tabLayout: TabLayout,
-        viewPager: ViewPager2
-    ) {
+    private fun checkDailyStatus(userId: Int) {
+        val progressBar = findViewById<android.widget.ProgressBar>(R.id.progressBar)
+        val layoutNoCheckin = findViewById<android.widget.LinearLayout>(R.id.layoutNoCheckin)
+        
+        progressBar.visibility = android.view.View.VISIBLE
+        layoutNoCheckin.visibility = android.view.View.GONE
+        
+        RetrofitClient.instance.getDailyScore(userId).enqueue(object : retrofit2.Callback<GetDailyScoreResponse> {
+            override fun onResponse(call: retrofit2.Call<GetDailyScoreResponse>, response: retrofit2.Response<GetDailyScoreResponse>) {
+                if (response.isSuccessful && response.body() != null) {
+                    val res = response.body()!!
+                    val scores = res.scores
+                    
+                    // Check if scores exist and are not all zero
+                    val hasData = (scores?.get("Vata") ?: 0) > 0 || (scores?.get("Pitta") ?: 0) > 0 || (scores?.get("Kapha") ?: 0) > 0
+                    
+                    if (hasData) {
+                         // Data exists, fetch recommendations
+                         fetchRecommendations(userId)
+                    } else {
+                         // No data, show empty state
+                         progressBar.visibility = android.view.View.GONE
+                         layoutNoCheckin.visibility = android.view.View.VISIBLE
+                    }
+                } else {
+                    // API Error, fallback to empty state
+                    progressBar.visibility = android.view.View.GONE
+                    layoutNoCheckin.visibility = android.view.View.VISIBLE
+                }
+            }
+            override fun onFailure(call: retrofit2.Call<GetDailyScoreResponse>, t: Throwable) {
+                progressBar.visibility = android.view.View.GONE
+                android.widget.Toast.makeText(this@GuidanceActivity, "Network Error", android.widget.Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
+    
+    private fun fetchRecommendations(userId: Int) {
+        val progressBar = findViewById<android.widget.ProgressBar>(R.id.progressBar)
+        val contentLayout = findViewById<android.widget.LinearLayout>(R.id.contentLayout)
+        val tvDoshaTitle = findViewById<android.widget.TextView>(R.id.tvDoshaTitle)
+        val tabLayout = findViewById<TabLayout>(R.id.tabLayout)
+        val viewPager = findViewById<ViewPager2>(R.id.viewPager)
+
+        progressBar.visibility = android.view.View.VISIBLE // Ensure visible while loading recomm
+
         RetrofitClient.instance.getRecommendations(userId).enqueue(object : retrofit2.Callback<GuidanceResponse> {
             override fun onResponse(call: retrofit2.Call<GuidanceResponse>, response: retrofit2.Response<GuidanceResponse>) {
                 progressBar.visibility = android.view.View.GONE
@@ -94,6 +137,17 @@ class GuidanceActivity : AppCompatActivity() {
                 android.widget.Toast.makeText(this@GuidanceActivity, "Error: ${t.message}", android.widget.Toast.LENGTH_SHORT).show()
             }
         })
+    }
+    
+    // Legacy function signature to be removed/replaced above
+    private fun unused_fetchRecommendations(
+        userId: Int,
+        progressBar: android.widget.ProgressBar,
+        contentLayout: android.view.View,
+        tvDoshaTitle: android.widget.TextView,
+        tabLayout: TabLayout,
+        viewPager: ViewPager2
+    ) { 
     }
 
     override fun onResume() {

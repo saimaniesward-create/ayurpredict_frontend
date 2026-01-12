@@ -21,14 +21,7 @@ class SettingsActivity : AppCompatActivity() {
 
         // --- Setup each setting item ---
 
-        // Subscription
-        val subscriptionView = findViewById<View>(R.id.settingSubscription)
-        subscriptionView.findViewById<ImageView>(R.id.ivSettingIcon).setImageResource(R.drawable.ic_subscription)
-        subscriptionView.findViewById<TextView>(R.id.tvSettingTitle).text = "Subscription"
-        subscriptionView.findViewById<TextView>(R.id.tvSettingSubtitle).text = "Manage your subscription"
-        subscriptionView.setOnClickListener {
-            startActivity(Intent(this, SubscriptionActivity::class.java))
-        }
+
 
         // Notifications
         val notificationsView = findViewById<View>(R.id.settingNotifications)

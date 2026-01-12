@@ -2,6 +2,7 @@ package com.simats.medpredict
 
 import android.os.Bundle
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -13,70 +14,63 @@ import retrofit2.Response
 
 class ChatActivity : AppCompatActivity() {
 
-    private lateinit var rvChat: RecyclerView
+    private lateinit var recyclerView: RecyclerView
     private lateinit var etMessage: EditText
-    private lateinit var btnSend: ImageView
-    private lateinit var btnBack: ImageView
-    private lateinit var chatAdapter: ChatAdapter
-    private val messageList = mutableListOf<Pair<String, Int>>()
+    private lateinit var btnSend: ImageButton
+    private lateinit var adapter: ChatAdapter
+    private val messageList = mutableListOf<ChatMessage>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_chat)
 
-        rvChat = findViewById(R.id.rvChat)
+        recyclerView = findViewById(R.id.recyclerView)
         etMessage = findViewById(R.id.etMessage)
         btnSend = findViewById(R.id.btnSend)
-        btnBack = findViewById(R.id.btnBack)
+        val btnBack = findViewById<ImageView>(R.id.btnBack)
 
-        // Initialize Adapter
-        chatAdapter = ChatAdapter(messageList)
-        rvChat.layoutManager = LinearLayoutManager(this).apply {
-            stackFromEnd = true // Start from bottom
-        }
-        rvChat.adapter = chatAdapter
+        adapter = ChatAdapter(messageList)
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        recyclerView.adapter = adapter
+
+        btnBack.setOnClickListener { finish() }
 
         // Initial Greeting
-        chatAdapter.addMessage("Namaste! I am Dr. Ayur. How can I help you today?", ChatAdapter.VIEW_TYPE_RECEIVED)
+        addMessage(ChatMessage("Namaste! I am Dr. Ayur. I am connected online.", false))
 
         btnSend.setOnClickListener {
-            val message = etMessage.text.toString().trim()
-            if (message.isNotEmpty()) {
-                sendMessage(message)
+            val msg = etMessage.text.toString().trim()
+            if (msg.isNotEmpty()) {
+                sendMessage(msg)
             }
         }
-
-        btnBack.setOnClickListener {
-            finish()
-        }
     }
 
-    private fun sendMessage(message: String) {
-        // 1. Add User Message to UI
-        chatAdapter.addMessage(message, ChatAdapter.VIEW_TYPE_SENT)
-        etMessage.text.clear()
-        rvChat.smoothScrollToPosition(messageList.size - 1)
+    private fun sendMessage(msg: String) {
+        // 1. Add User Message
+        addMessage(ChatMessage(msg, true))
+        etMessage.setText("")
 
         // 2. Call API
-        RetrofitClient.instance.getChatReply(message)
-            .enqueue(object : Callback<ChatResponse> {
-                override fun onResponse(call: Call<ChatResponse>, response: Response<ChatResponse>) {
-                    if (response.isSuccessful && response.body() != null) {
-                        val reply = response.body()?.reply ?: "I didn't quite catch that."
-                        receiveMessage(reply)
-                    } else {
-                        receiveMessage("Error: Could not connect to Dr. Ayur.")
-                    }
+        RetrofitClient.instance.chatBot(msg).enqueue(object : Callback<ChatResponse> {
+            override fun onResponse(call: Call<ChatResponse>, response: Response<ChatResponse>) {
+                if (response.isSuccessful && response.body() != null) {
+                    val reply = response.body()!!.reply
+                    addMessage(ChatMessage(reply, false))
+                } else {
+                    addMessage(ChatMessage("I'm having trouble reaching the server. (Code: ${response.code()})", false))
                 }
+            }
 
-                override fun onFailure(call: Call<ChatResponse>, t: Throwable) {
-                    receiveMessage("Connection failed: ${t.message}")
-                }
-            })
+            override fun onFailure(call: Call<ChatResponse>, t: Throwable) {
+                addMessage(ChatMessage("Network Error: ${t.message}", false))
+            }
+        })
     }
 
-    private fun receiveMessage(message: String) {
-        chatAdapter.addMessage(message, ChatAdapter.VIEW_TYPE_RECEIVED)
-        rvChat.smoothScrollToPosition(messageList.size - 1)
+    private fun addMessage(message: ChatMessage) {
+        messageList.add(message)
+        adapter.notifyItemInserted(messageList.size - 1)
+        recyclerView.scrollToPosition(messageList.size - 1)
     }
 }
